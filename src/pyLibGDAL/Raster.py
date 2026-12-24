@@ -661,7 +661,7 @@ class Raster:
             if authority.casefold() == 'EPSG'.casefold():
                 code = ''
                 try:
-                    code = srs.GetAuthorityCode(None)
+                    code = self.crs.GetAuthorityCode(None)
                 except Exception as e:
                     str_error = 'GDAL Error: ' + e.args[0]
                 self.crs_id = ("{}:{}".format(authority, str(code)))

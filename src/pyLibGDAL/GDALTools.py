@@ -1252,8 +1252,9 @@ class GDALTools(object):
             return str_error
         for layer_name in features_by_layer:
             layer = None
+            layer_name_with_schema = "project_698:locations"
             try:
-                layer = ds.GetLayer(layer_name)
+                layer = ds.GetLayer(layer_name_with_schema)
             except Exception as e:
                 str_error = 'GDAL Error: ' + e.args[0]
                 return str_error
